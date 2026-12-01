@@ -23,6 +23,7 @@ export default function ProfilePage() {
   const [month, setMonth] = useState<{ pts: number; rank: number; of: number } | null>(null);
   const [xp, setXp] = useState(0);
   const [medals, setMedals] = useState<Medal[]>([]);
+  const [seasons, setSeasons] = useState<{ month: string; rank: number }[]>([]);
 
   useEffect(() => {
     (async () => {
@@ -32,6 +33,8 @@ export default function ProfilePage() {
       if (!data) return;
       const { data: m } = await sb.from("medals").select("*").eq("user_id", data.id);
       setMedals((m ?? []) as Medal[]);
+      const { data: sr } = await sb.from("season_results").select("month,rank").eq("user_id", data.id).order("month", { ascending: false });
+      setSeasons((sr ?? []) as { month: string; rank: number }[]);
       const rank = async ([from, to]: [string, string]) => {
         const { data: rows } = await sb.rpc("leaderboard", { p_from: from, p_to: to });
         const list = (rows ?? []) as Row[];
@@ -72,6 +75,15 @@ export default function ProfilePage() {
                 <div className="flex justify-center"><MedalBadge def={MEDAL_BY_KEY[m.key]} tier={m.tier} size={52} /></div>
                 <p className="mt-2 text-[11px] leading-tight text-zinc-300">{MEDAL_BY_KEY[m.key].name}</p>
               </div>
+            ))}
+          </div>
+        )}
+        {seasons.length > 0 && (
+          <div className="mt-3 flex flex-wrap justify-center gap-2">
+            {seasons.map((x) => (
+              <span key={x.month} className="rounded-full bg-zinc-800 px-2 py-1 text-xs text-zinc-200">
+                {["", "🥇", "🥈", "🥉"][x.rank]} {new Date(`${x.month}T00:00:00`).toLocaleString("en", { month: "short", year: "numeric" })}
+              </span>
             ))}
           </div>
         )}

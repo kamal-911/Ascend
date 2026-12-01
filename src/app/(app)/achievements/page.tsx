@@ -110,7 +110,7 @@ function MedalRow({ def, medal, value, onPin }: {
           <div className="h-1.5 rounded-full bg-amber-400" style={{ width: `${Math.round(pct * 100)}%` }} />
         </div>
         <p className="mt-1 text-[11px] text-zinc-500">
-          {next ? `${v} / ${next} ${def.unit} for ${tierName(def, tier + 1)}` : `Maxed out · ${v} ${def.unit}`}
+          {def.key === "season_podium" && tier === 2 ? "Win 3 seasons for Gold" : next ? `${v} / ${next} ${def.unit} for ${tierName(def, tier + 1)}` : `Maxed out · ${v} ${def.unit}`}
         </p>
       </div>
       {medal && (

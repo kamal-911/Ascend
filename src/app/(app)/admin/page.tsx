@@ -4,10 +4,12 @@ import { useCallback, useEffect, useState } from "react";
 import { useApp } from "@/components/AppProvider";
 import { Avatar, Button, Card, ErrorText, PageTitle } from "@/components/ui";
 import { supabase } from "@/lib/supabase/client";
+import { AdminChallenges } from "@/components/AdminChallenges";
+import { AdminQuotes } from "@/components/AdminQuotes";
 import type { Gym, Profile } from "@/lib/types";
 
 export default function Admin() {
-  const { profile } = useApp();
+  const { profile, today } = useApp();
   const [code, setCode] = useState("");
   const [teamName, setTeamName] = useState("");
   const [members, setMembers] = useState<Profile[]>([]);
@@ -54,6 +56,8 @@ export default function Admin() {
         <p className="text-xs text-zinc-500">A new code stops the old link from working.</p>
       </Card>
 
+      <AdminChallenges today={today} />
+
       <Card>
         <p className="mb-2 font-semibold">Gyms</p>
         <ul className="divide-y divide-white/5 text-sm">
@@ -94,6 +98,7 @@ export default function Admin() {
         </ul>
         <p className="mt-2 text-xs text-zinc-500">You can see accounts and points only, never anyone&apos;s personal logs.</p>
       </Card>
+      <AdminQuotes teamId={profile.team_id!} />
       <ErrorText error={error} />
     </div>
   );
