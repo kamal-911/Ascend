@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppProvider";
-import { Avatar, Card } from "@/components/ui";
+import { Card } from "@/components/ui";
+import { FramedAvatar, nameClass } from "@/components/Flair";
+import { medalTitle } from "@/lib/medals";
 import { supabase } from "@/lib/supabase/client";
 import { addDays, monthRange, prettyDay, weekRange } from "@/lib/day";
 import { levelFromXp, titleFor } from "@/lib/levels";
@@ -12,6 +14,7 @@ type Row = {
   user_id: string; username: string; display_name: string | null; avatar_url: string | null;
   prayer: number; deep_work: number; sleep: number; gym: number; diet: number; weight: number;
   perfect_days: number; total: number; xp: number;
+  accent: string | null; show_frame: boolean; custom_title_key: string | null; custom_title_tier: number | null;
 };
 
 const PERIODS = ["week", "month", "all"] as const;
@@ -66,10 +69,10 @@ export default function Leaderboard() {
             <Link key={r.user_id} href={`/u/${r.username}`}>
               <Card className={`flex items-center gap-3 ${r.user_id === user.id ? "ring-indigo-500/60" : ""}`}>
                 <span className={`w-6 text-center font-bold ${i === 0 ? "text-amber-300" : i === 1 ? "text-zinc-300" : i === 2 ? "text-orange-400" : "text-zinc-500"}`}>{i + 1}</span>
-                <Avatar url={r.avatar_url} name={r.username} />
+                <FramedAvatar url={r.avatar_url} name={r.username} accent={r.accent} frame={r.show_frame} />
                 <div className="flex-1">
-                  <p className="font-semibold">{r.display_name ?? r.username}</p>
-                  <p className="text-xs text-zinc-400">Lv {lvl} · {titleFor(lvl)}{r.perfect_days ? ` · ${r.perfect_days} perfect` : ""}</p>
+                  <p className={`font-semibold ${nameClass(lvl)}`}>{r.display_name ?? r.username}</p>
+                  <p className="text-xs text-zinc-400">Lv {lvl} · {medalTitle(r.custom_title_key, r.custom_title_tier) ?? titleFor(lvl)}{r.perfect_days ? ` · ${r.perfect_days} perfect` : ""}</p>
                 </div>
                 <span className="font-bold tabular-nums">{(period === "all" && cat === "total" ? r.xp : (r[cat] as number)).toLocaleString()}</span>
               </Card>

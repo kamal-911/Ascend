@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppProvider";
 import { Avatar, Card } from "@/components/ui";
+import { StreaksCard } from "@/components/StreaksCard";
 import { supabase } from "@/lib/supabase/client";
 import { useMyScore } from "@/lib/useScores";
 import { levelProgress } from "@/lib/levels";
@@ -88,6 +89,8 @@ export default function Today() {
           {lp.level < 50 && <p className="mt-1 text-right text-xs text-zinc-500">{(lp.to - xp).toLocaleString()} XP to level {lp.level + 1}</p>}
         </div>
       </Card>
+
+      <StreaksCard refreshKey={score?.total} />
 
       <Card>
         <p className="mb-2 text-sm font-semibold">Perfect Day progress</p>
