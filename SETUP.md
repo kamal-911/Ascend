@@ -9,7 +9,7 @@ Screens on these websites change from time to time, so a button may be named sli
    - Name: `ascend`. Pick a strong database password and save it somewhere safe.
    - Region: the one closest to Pakistan (e.g. Mumbai or Singapore). Plan: **Free**.
 2. When the project is ready, open **SQL Editor** → **New query**.
-   Open the file `supabase/migrations/0001_init.sql` from your GitHub repo, copy **all** of it, paste it in, and click **Run**.
+   Run each file in `supabase/migrations/` in number order (`0001_init.sql`, then `0002_streaks_medals.sql`, ...): open it in your GitHub repo, copy **all** of it, paste it in, and click **Run**. When an update adds a new file there, run just that new file once.
    It should say "Success. No rows returned".
 3. Go to **Authentication** → **Sign In / Providers** (or **Providers**):
    - Under **Email**, turn **off** "Confirm email". (Phone sign-in relies on this. Signup is still invite-only.)

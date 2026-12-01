@@ -2,6 +2,7 @@ export type Profile = {
   id: string; team_id: string | null; username: string | null; display_name: string | null;
   bio: string | null; avatar_url: string | null; gender: "male" | "female" | null;
   role: "member" | "admin"; is_platform_admin: boolean; disabled: boolean; onboarded: boolean;
+  accent: string | null; show_frame: boolean; custom_title_key: string | null;
 };
 
 export type Settings = {
