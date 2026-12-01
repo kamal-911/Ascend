@@ -17,6 +17,9 @@ export const MEDALS: MedalDef[] = [
   { key: "fajr_warrior", name: "Fajr Warrior", icon: "🌅", about: "Fajr prayed on time or in jamaat", unit: "times", thresholds: [30, 100, 365] },
   { key: "deep_diver", name: "Deep Diver", icon: "🌊", about: "Total deep work hours", unit: "hours", thresholds: [100, 500, 1000] },
   { key: "marathon_mind", name: "Marathon Mind", icon: "🧠", about: "Most deep work minutes in one day", unit: "min", thresholds: [360, 480, 600] },
+  { key: "unison_hero", name: "Unison Hero", icon: "🤝", about: "Team challenges completed", unit: "wins", thresholds: [5, 20, 50] },
+  { key: "rival_slayer", name: "Rival Slayer", icon: "⚔️", about: "Rival weeks won", unit: "wins", thresholds: [5, 15, 40] },
+  { key: "season_podium", name: "Season Podium", icon: "🏆", about: "Top 3 in a monthly season. Silver: 3 podiums. Gold: 3 season wins.", unit: "podiums", thresholds: [1, 3, 3] },
 ];
 
 export const MEDAL_BY_KEY = Object.fromEntries(MEDALS.map((m) => [m.key, m]));

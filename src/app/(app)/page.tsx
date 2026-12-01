@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppProvider";
 import { Avatar, Card } from "@/components/ui";
 import { StreaksCard } from "@/components/StreaksCard";
+import { QuoteCard } from "@/components/QuoteCard";
+import { InboxBell } from "@/components/InboxBell";
 import { supabase } from "@/lib/supabase/client";
 import { useMyScore } from "@/lib/useScores";
 import { levelProgress } from "@/lib/levels";
@@ -68,8 +70,11 @@ export default function Today() {
           <p className="text-sm text-zinc-400">{prettyDay(today)}</p>
           <h1 className="text-xl font-bold">Hi, {profile.display_name ?? profile.username}</h1>
         </div>
-        <Link href="/settings" className="text-sm text-zinc-400">Settings</Link>
+        <InboxBell />
+        <Link href="/settings" className="ml-3 text-sm text-zinc-400">Settings</Link>
       </div>
+
+      <QuoteCard />
 
       <Card>
         <div className="flex items-end justify-between">

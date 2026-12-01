@@ -10,6 +10,7 @@ export function Nav() {
   const items = [
     { href: "/", label: "Today", icon: "◉" },
     { href: "/track", label: "Track", icon: "＋" },
+    { href: "/compete", label: "Compete", icon: "⚔" },
     { href: "/leaderboard", label: "Ranks", icon: "▲" },
     { href: `/u/${profile.username}`, label: "Profile", icon: "☺" },
     ...(profile.role === "admin" ? [{ href: "/admin", label: "Admin", icon: "⚙" }] : []),
