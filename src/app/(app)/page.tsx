@@ -7,6 +7,7 @@ import { Avatar, Card } from "@/components/ui";
 import { StreaksCard } from "@/components/StreaksCard";
 import { QuoteCard } from "@/components/QuoteCard";
 import { InboxBell } from "@/components/InboxBell";
+import { PushPrompt } from "@/components/PushPrompt";
 import { supabase } from "@/lib/supabase/client";
 import { useMyScore } from "@/lib/useScores";
 import { levelProgress } from "@/lib/levels";
@@ -74,6 +75,7 @@ export default function Today() {
         <Link href="/settings" className="ml-3 text-sm text-zinc-400">Settings</Link>
       </div>
 
+      <PushPrompt />
       <QuoteCard />
 
       <Card>
@@ -117,6 +119,9 @@ export default function Today() {
             </Card>
           </Link>
         ))}
+        <Link href="/recap" className="col-span-2">
+          <Card className="text-sm text-zinc-300">📊 Weekly and monthly recaps ›</Card>
+        </Link>
         <Link href="/track/hobbies" className="col-span-2">
           <Card className="text-sm text-zinc-300">Hobbies (private, no points) ›</Card>
         </Link>

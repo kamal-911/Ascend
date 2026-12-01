@@ -46,10 +46,10 @@ export default function GymPage() {
           <p className="text-sm">Pick your gym in <Link href="/settings" className="text-indigo-400">Settings</Link> first.</p>
         ) : (
           <>
-            <p className="text-sm text-zinc-400">{gym?.name}{gym && !gym.approved ? " · waiting for admin approval" : ""}</p>
+            <p className="text-sm text-zinc-400">{gym?.name}</p>
             <p className="my-3 text-5xl">{doneToday ? "✓" : "🏋"}</p>
             {doneToday ? <p className="font-semibold text-emerald-300">Checked in today · +30</p>
-              : <Button className="w-full" onClick={checkIn} disabled={busy || !gym?.approved}>{busy ? "Getting location…" : "Check in"}</Button>}
+              : <Button className="w-full" onClick={checkIn} disabled={busy || !gym}>{busy ? "Getting location…" : "Check in"}</Button>}
             <p className="mt-2 text-xs text-zinc-500">
               Works within {gym?.radius_m ?? 150} m of your gym. Your window: {settings.gym_start.slice(0, 5)} to {settings.gym_end.slice(0, 5)}.
               {weekday(today) === 0 && " Today is Sunday, the rest day: skipping won't break your streak."}
