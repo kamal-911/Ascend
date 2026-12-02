@@ -18,9 +18,9 @@ with a shared points-only leaderboard.
 ## Phase status
 
 - [x] Phase 1: accounts, invites, onboarding, 7 trackers, points engine, Perfect Day, period averaging, leaderboards, admin basics
-- [ ] Phase 2: streaks, freezes, medals, level unlocks
-- [ ] Phase 3: challenges (individual, unison, duo, rival), reactions, notifications, daily quotes, recaps
-- [ ] Phase 4: final look and feel
+- [x] Phase 2: streaks, freezes, medals, level unlocks
+- [x] Phase 3: challenges (individual, unison, duo, rival), reactions, notifications, daily quotes, recaps
+- [x] Phase 4: final look and feel
 
 ## Local development
 
