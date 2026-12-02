@@ -15,7 +15,7 @@ import { PushPrompt } from "@/components/PushPrompt";
 import { supabase } from "@/lib/supabase/client";
 import { useMyScore } from "@/lib/useScores";
 import { levelProgress } from "@/lib/levels";
-import { prettyDay, weekday } from "@/lib/day";
+import { prettyDay, weekday, weekRange } from "@/lib/day";
 
 type Status = { prayers: number; deepMin: number; sleepOnTime: boolean | null; gym: boolean; meals: number; kcal: number; weight: boolean };
 
@@ -33,17 +33,17 @@ export default function Today() {
         sb.from("sleep_logs").select("*").eq("day", today).maybeSingle(),
         sb.from("gym_checkins").select("day").eq("day", today).maybeSingle(),
         sb.from("meal_logs").select("meal,kcal").eq("day", today),
-        sb.from("weight_logs").select("day").eq("day", today).maybeSingle(),
+        sb.from("weight_logs").select("day").gte("day", weekRange(today)[0]).lte("day", today).limit(1),
       ]);
       setSt({
         prayers: (pr.data ?? []).filter((p: { status: string }) => ["on_time", "jamaat", "excused"].includes(p.status)).length,
         deepMin: (dw.data ?? []).filter((d: { source: string; ended_at: string | null }) => d.source === "manual" || d.ended_at)
           .reduce((a: number, d: { minutes: number }) => a + d.minutes, 0),
-        sleepOnTime: sl.data ? (score?.sleep_pts ?? 0) >= 20 : null,
+        sleepOnTime: sl.data ? (score?.sleep_pts ?? 0) >= 15 : null,
         gym: !!gy.data,
         meals: new Set((ml.data ?? []).map((m: { meal: string }) => m.meal)).size,
         kcal: Math.round((ml.data ?? []).reduce((a: number, m: { kcal: number }) => a + Number(m.kcal), 0)),
-        weight: !!wt.data,
+        weight: (wt.data ?? []).length > 0,
       });
     })();
   }, [today, score?.sleep_pts]);
@@ -66,7 +66,7 @@ export default function Today() {
     { href: "/track/sleep", name: "Sleep", icon: "🌙", value: st.sleepOnTime === null ? "Not logged" : st.sleepOnTime ? "On time" : "Logged", done: st.sleepOnTime === true },
     { href: "/track/gym", name: "Gym", icon: "🏋️", value: st.gym ? "Checked in" : restDay ? "Rest day" : "Not yet", done: st.gym },
     { href: "/track/diet", name: "Diet", icon: "🥗", value: `${st.kcal.toLocaleString()}${settings.calorie_target ? ` / ${settings.calorie_target.toLocaleString()}` : ""} kcal`, done: (score?.diet_pts ?? 0) >= 25 },
-    { href: "/track/weight", name: "Weight", icon: "⚖️", value: st.weight ? "Logged" : "Not logged", done: st.weight },
+    { href: "/track/weight", name: "Weight", icon: "⚖️", value: st.weight ? "Done this week" : "Due by Sunday", done: st.weight },
   ] : [];
 
   return (
@@ -87,6 +87,8 @@ export default function Today() {
       </div>
 
       <PushPrompt />
+
+      <QuoteCard />
 
       <Card className="overflow-hidden p-5">
         <div className="flex items-center gap-5">
@@ -136,8 +138,6 @@ export default function Today() {
           </Link>
         ))}
       </div>
-
-      <QuoteCard />
 
       <div className="grid grid-cols-2 gap-3">
         <Link href="/recap"><Card className="text-sm font-medium text-zinc-200">📊 Recaps ›</Card></Link>

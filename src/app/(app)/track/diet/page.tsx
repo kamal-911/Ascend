@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useApp } from "@/components/AppProvider";
+import { DIET_PTS, dietMet, dietRule } from "@/lib/goals";
 import { Button, Card, DayPicker, ErrorText, Input, Label, PageTitle, Select } from "@/components/ui";
 import { supabase } from "@/lib/supabase/client";
 import { forGrams, nameKey, type FoodPer100 } from "@/lib/food";
@@ -80,6 +81,9 @@ export default function Diet() {
   }), { kcal: 0, protein: 0, carbs: 0, fat: 0 });
   const target = settings.calorie_target;
   const grams = Number(q.grams) || 0;
+  const mealCount = new Set(meals.map((m) => m.meal)).size;
+  const rule = dietRule(settings.goal, target);
+  const met = dietMet(settings.goal, target, totals.kcal, mealCount);
 
   return (
     <div className="space-y-4">
@@ -89,12 +93,18 @@ export default function Diet() {
       <Card>
         <div className="flex items-end justify-between">
           <p className="text-3xl font-bold">{Math.round(totals.kcal)}<span className="ml-1 text-sm text-zinc-400">{target ? `/ ${target} kcal` : "kcal"}</span></p>
-          <p className="text-sm text-zinc-400">{new Set(meals.map((m) => m.meal)).size}/3 meals</p>
+          <p className="text-sm text-zinc-400">{mealCount}/3 meals</p>
         </div>
         <p className="mt-1 text-sm text-zinc-400">
           Protein {Math.round(totals.protein)} g · Carbs {Math.round(totals.carbs)} g · Fat {Math.round(totals.fat)} g
         </p>
-        {!target && <p className="mt-1 text-xs text-amber-300">Set a calorie target in Settings to earn the +15 bonus.</p>}
+        {rule ? (
+          <p className={`mt-3 rounded-xl px-3 py-2 text-sm font-medium ${met ? "bg-emerald-400/10 text-emerald-300" : "bg-white/[0.05] text-zinc-300"}`}>
+            {met ? `✓ On target · +${DIET_PTS} pts` : `${rule} across 3+ meals for +${DIET_PTS} pts`}
+          </p>
+        ) : (
+          <p className="mt-2 text-xs text-amber-300">Set your goal and calorie target in Settings to earn diet points.</p>
+        )}
       </Card>
 
       <Card>
