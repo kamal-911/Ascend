@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useApp } from "@/components/AppProvider";
 import { GymPicker } from "@/components/GymPicker";
 import { Unlocks } from "@/components/Unlocks";
+import { PushSettings } from "@/components/PushSettings";
 import { Avatar, Button, Card, ErrorText, Input, Label, PageTitle, Select } from "@/components/ui";
 import { supabase } from "@/lib/supabase/client";
 import { uploadAvatar } from "@/lib/avatar";
@@ -157,6 +158,7 @@ export default function SettingsPage() {
         {msg && <p className="text-sm text-emerald-300">{msg}</p>}
         <Button className="w-full" disabled={busy}>{busy ? "Saving…" : "Save"}</Button>
       </form>
+      <div className="mt-6"><PushSettings /></div>
       <div className="mt-6"><Unlocks /></div>
       <Button variant="ghost" className="mt-6 w-full" onClick={signOut}>Sign out</Button>
     </div>

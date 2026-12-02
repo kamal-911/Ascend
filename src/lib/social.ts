@@ -75,6 +75,11 @@ export function noteText(n: Note): { text: string; href: string } {
       };
     case "season":
       return { text: `You finished ${ORD[d.rank]} in the ${MONTH(String(d.month).slice(0, 7))} season`, href: "/achievements" };
+    case "recap":
+      return {
+        text: d.period === "month" ? `Your ${MONTH(String(d.start).slice(0, 7))} recap is ready` : `Your recap for the week of ${prettyDay(d.start)} is ready`,
+        href: `/recap?period=${d.period}&start=${d.start}`,
+      };
     default:
       return { text: n.kind, href: "/" };
   }

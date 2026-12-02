@@ -22,7 +22,7 @@ export default function Admin() {
     const [{ data: t }, { data: m }, { data: g }] = await Promise.all([
       sb.from("teams").select("*").single(),
       sb.from("profiles").select("*").order("username"),
-      sb.from("gyms").select("*").order("approved").order("name"),
+      sb.from("gyms").select("*").order("name"),
     ]);
     setCode(t?.invite_code ?? ""); setTeamName(t?.name ?? "");
     setMembers(m ?? []); setGyms(g ?? []);
@@ -64,16 +64,15 @@ export default function Admin() {
           {gyms.map((g) => (
             <li key={g.id} className="flex items-center justify-between gap-2 py-2">
               <span>
-                {g.name} {g.approved ? <span className="text-emerald-400">· approved</span> : <span className="text-amber-300">· pending</span>}
+                {g.name}
                 <a className="ml-2 text-xs text-indigo-400" target="_blank" rel="noreferrer" href={`https://maps.google.com/?q=${g.lat},${g.lng}`}>map</a>
               </span>
               <span className="flex gap-2">
-                {!g.approved && <Button className="px-3 py-1" onClick={() => run(supabase().from("gyms").update({ approved: true }).eq("id", g.id))}>Approve</Button>}
                 <Button variant="ghost" className="px-3 py-1" onClick={() => run(supabase().from("gyms").delete().eq("id", g.id))}>Delete</Button>
               </span>
             </li>
           ))}
-          {!gyms.length && <li className="py-2 text-zinc-500">No gyms yet. Members add them from Settings.</li>}
+          {!gyms.length && <li className="py-2 text-zinc-500">No gyms yet. Members add them from Settings, and they work straight away. Delete any that look wrong.</li>}
         </ul>
       </Card>
 

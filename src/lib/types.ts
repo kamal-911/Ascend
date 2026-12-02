@@ -11,6 +11,7 @@ export type Settings = {
   wind_down_at: string; sleep_by: string; gym_start: string; gym_end: string; gym_id: string | null;
   calorie_target: number | null; height_cm: number | null; birth_year: number | null;
   goal: "lose" | "maintain" | "gain" | null; activity: "low" | "moderate" | "high" | null;
+  push_prefs?: Record<string, boolean>;
 };
 
 export type DailyScore = {
