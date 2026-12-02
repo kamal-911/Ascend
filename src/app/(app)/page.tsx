@@ -65,7 +65,7 @@ export default function Today() {
     { href: "/track/deep-work", name: "Deep work", icon: "🎯", value: `${(st.deepMin / 60).toFixed(1)} / ${target / 60} h`, done: st.deepMin >= target },
     { href: "/track/sleep", name: "Sleep", icon: "🌙", value: st.sleepOnTime === null ? "Not logged" : st.sleepOnTime ? "On time" : "Logged", done: st.sleepOnTime === true },
     { href: "/track/gym", name: "Gym", icon: "🏋️", value: st.gym ? "Checked in" : restDay ? "Rest day" : "Not yet", done: st.gym },
-    { href: "/track/diet", name: "Diet", icon: "🥗", value: `${st.kcal.toLocaleString()}${settings.calorie_target ? ` / ${settings.calorie_target.toLocaleString()}` : ""} kcal`, done: (score?.diet_pts ?? 0) >= 25 },
+    { href: "/track/diet", name: "Diet", icon: "🥗", value: `${st.kcal.toLocaleString()}${settings.calorie_target ? ` / ${settings.calorie_target.toLocaleString()}` : ""} kcal`, done: (score?.diet_pts ?? 0) > 0 },
     { href: "/track/weight", name: "Weight", icon: "⚖️", value: st.weight ? "Done this week" : "Due by Sunday", done: st.weight },
   ] : [];
 

@@ -2,7 +2,7 @@
 -- Run once in the Supabase SQL Editor after 0004.
 --
 -- * Weight: 20 points once a week when you move toward your goal (no points for logging).
--- * Diet: 25 points a day when calories match your goal (no points for logging).
+-- * Diet: 5 points a day when calories match your goal (no points for logging).
 -- * Sleep: the 5 points for logging are gone; on time and 7-9 hours still score.
 -- Past days keep their points; today and yesterday are re-scored.
 
@@ -85,7 +85,7 @@ begin
     gym_pts := 30;
   end if;
 
-  -- Diet: 25 when the day's calories match the goal. Needs 3+ meals logged,
+  -- Diet: 5 when the day's calories match the goal. Needs 3+ meals logged,
   -- so an empty log can't count as "under target". Logging alone earns nothing.
   --   lose: at or under target · gain: at or over target · maintain: within 10%.
   select count(distinct meal), coalesce(sum(kcal), 0) into meals, kcal_sum
@@ -94,7 +94,7 @@ begin
     if (s.goal = 'lose'     and kcal_sum <= s.calorie_target)
     or (s.goal = 'gain'     and kcal_sum >= s.calorie_target)
     or (s.goal = 'maintain' and abs(kcal_sum - s.calorie_target) <= s.calorie_target * 0.1) then
-      diet_pts := 25;
+      diet_pts := 5;
     end if;
   end if;
 
@@ -184,7 +184,7 @@ begin
     case when dw >= coalesce(target, 240) then 'met' else 'miss' end,
     case when new.sleep_pts >= 15 then 'met' else 'miss' end,
     case when new.gym_pts > 0 then 'met' when extract(dow from new.day) = 0 then 'rest' else 'miss' end,
-    case when new.diet_pts >= 25 then 'met' else 'miss' end,
+    case when new.diet_pts > 0 then 'met' else 'miss' end,
     case when new.perfect then 'met' else 'miss' end)
   on conflict (user_id, day) do update set
     salah = excluded.salah, deep_work = excluded.deep_work, sleep = excluded.sleep,

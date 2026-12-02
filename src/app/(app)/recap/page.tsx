@@ -117,7 +117,7 @@ function Body({ data, days, target, tz, sleepBy }: { data: Data; days: string[];
   for (const d of data.deep) if (d.source === "manual" || d.ended_at) dwBy.set(d.day, (dwBy.get(d.day) ?? 0) + d.minutes);
   const dwTotal = [...dwBy.values()].reduce((a, b) => a + b, 0);
   const gymDays = data.scores.filter((s) => s.gym_pts > 0).length;
-  const dietDays = data.scores.filter((s) => s.diet_pts >= 25).length;
+  const dietDays = data.scores.filter((s) => s.diet_pts > 0).length;
 
   if (!data.scores.length && !data.prayers.length) return <Card className="text-sm text-zinc-400">Nothing logged in this period.</Card>;
 
