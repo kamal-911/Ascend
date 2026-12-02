@@ -10,7 +10,7 @@ import { Card } from "@/components/ui";
 import { supabase } from "@/lib/supabase/client";
 import { monthRange, weekRange } from "@/lib/day";
 import { levelProgress } from "@/lib/levels";
-import { MEDALS, MEDAL_BY_KEY, medalTitle, tierName, type Medal } from "@/lib/medals";
+import { ACCENTS, MEDALS, MEDAL_BY_KEY, medalTitle, tierName, type Medal } from "@/lib/medals";
 import type { Profile } from "@/lib/types";
 
 type Row = { user_id: string; total: number; xp: number };
@@ -58,8 +58,10 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-4">
-      <Card className="text-center">
-        <div className="flex justify-center">
+      <Card className="relative overflow-hidden text-center">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 opacity-60"
+          style={{ background: `radial-gradient(120% 100% at 50% 0%, ${(p.accent && ACCENTS[p.accent]) || "#7c83ff"}55, transparent 70%)` }} />
+        <div className="relative flex justify-center">
           <FramedAvatar url={p.avatar_url} name={p.username ?? "?"} size={96} accent={p.accent} frame={p.show_frame} />
         </div>
         <h1 className={`mt-3 text-2xl font-bold ${nameClass(lp.level)}`}>{p.display_name ?? p.username}</h1>
@@ -72,7 +74,7 @@ export default function ProfilePage() {
           <div className="mt-4 flex justify-center gap-4">
             {pinned.map((m) => (
               <div key={m.key} className="w-20">
-                <div className="flex justify-center"><MedalBadge def={MEDAL_BY_KEY[m.key]} tier={m.tier} size={52} /></div>
+                <div className="flex justify-center"><MedalBadge def={MEDAL_BY_KEY[m.key]} tier={m.tier} size={56} shine /></div>
                 <p className="mt-2 text-[11px] leading-tight text-zinc-300">{MEDAL_BY_KEY[m.key].name}</p>
               </div>
             ))}
@@ -81,13 +83,13 @@ export default function ProfilePage() {
         {seasons.length > 0 && (
           <div className="mt-3 flex flex-wrap justify-center gap-2">
             {seasons.map((x) => (
-              <span key={x.month} className="rounded-full bg-zinc-800 px-2 py-1 text-xs text-zinc-200">
+              <span key={x.month} className="rounded-full bg-white/[0.07] px-2 py-1 text-xs text-zinc-200">
                 {["", "🥇", "🥈", "🥉"][x.rank]} {new Date(`${x.month}T00:00:00`).toLocaleString("en", { month: "short", year: "numeric" })}
               </span>
             ))}
           </div>
         )}
-        {mine && <Link href="/settings" className="mt-3 block text-sm text-indigo-400">Edit profile</Link>}
+        {mine && <Link href="/settings" className="mt-3 block text-sm text-[#9aa0ff]">Edit profile</Link>}
       </Card>
       <div className="grid grid-cols-3 gap-3 text-center">
         <Card><p className="text-xs text-zinc-400">Total XP</p><p className="text-lg font-bold">{xp.toLocaleString()}</p></Card>
@@ -97,7 +99,7 @@ export default function ProfilePage() {
       <Card>
         <div className="mb-3 flex items-center justify-between">
           <p className="font-semibold">Medals <span className="text-sm font-normal text-zinc-500">{medals.length}/{MEDALS.length}</span></p>
-          {mine && <Link href="/achievements" className="text-sm text-indigo-400">All achievements ›</Link>}
+          {mine && <Link href="/achievements" className="text-sm text-[#9aa0ff]">All achievements ›</Link>}
         </div>
         <div className="grid grid-cols-3 gap-y-4">
           {MEDALS.map((d) => {

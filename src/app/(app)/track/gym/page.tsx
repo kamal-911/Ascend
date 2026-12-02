@@ -43,7 +43,7 @@ export default function GymPage() {
       <PageTitle title="Gym" back="/" />
       <Card className="text-center">
         {!settings.gym_id ? (
-          <p className="text-sm">Pick your gym in <Link href="/settings" className="text-indigo-400">Settings</Link> first.</p>
+          <p className="text-sm">Pick your gym in <Link href="/settings" className="text-[#9aa0ff]">Settings</Link> first.</p>
         ) : (
           <>
             <p className="text-sm text-zinc-400">{gym?.name}</p>

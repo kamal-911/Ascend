@@ -45,7 +45,7 @@ export default function Admin() {
       <PageTitle title={`Admin · ${teamName}`} />
       <Card className="space-y-2">
         <p className="font-semibold">Invite link</p>
-        <p className="break-all rounded-lg bg-zinc-800 p-2 font-mono text-xs">{link}</p>
+        <p className="break-all rounded-lg bg-white/[0.07] p-2 font-mono text-xs">{link}</p>
         <p className="text-xs text-zinc-400">Invite code: <span className="font-mono">{code}</span></p>
         <div className="flex gap-2">
           <Button onClick={async () => { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>
@@ -65,7 +65,7 @@ export default function Admin() {
             <li key={g.id} className="flex items-center justify-between gap-2 py-2">
               <span>
                 {g.name}
-                <a className="ml-2 text-xs text-indigo-400" target="_blank" rel="noreferrer" href={`https://maps.google.com/?q=${g.lat},${g.lng}`}>map</a>
+                <a className="ml-2 text-xs text-[#9aa0ff]" target="_blank" rel="noreferrer" href={`https://maps.google.com/?q=${g.lat},${g.lng}`}>map</a>
               </span>
               <span className="flex gap-2">
                 <Button variant="ghost" className="px-3 py-1" onClick={() => run(supabase().from("gyms").delete().eq("id", g.id))}>Delete</Button>

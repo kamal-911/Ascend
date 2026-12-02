@@ -42,9 +42,9 @@ export function GymPicker({ teamId, value, onChange }: { teamId: string; value: 
         ))}
       </Select>
       {!adding ? (
-        <button type="button" className="mt-2 text-sm text-indigo-400" onClick={() => setAdding(true)}>+ Add a new gym</button>
+        <button type="button" className="mt-2 text-sm text-[#9aa0ff]" onClick={() => setAdding(true)}>+ Add a new gym</button>
       ) : (
-        <div className="mt-2 space-y-2 rounded-xl bg-zinc-800/50 p-3">
+        <div className="mt-2 space-y-2 rounded-xl bg-white/[0.07]/50 p-3">
           <p className="text-xs text-zinc-400">Stand inside the gym, then tap Save. It uses your current location.</p>
           <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Gym name" />
           <div className="flex gap-2">

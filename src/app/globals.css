@@ -2,9 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
+:root {
+  color-scheme: dark;
+  --bg: #050507;
+  --accent: #7c83ff;
+  --accent-2: #b26bff;
+  --gold: #f5c542;
+}
+
+html { background: var(--bg); }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-tap-highlight-color: transparent;
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(124, 131, 255, 0.16), transparent 60%),
+    radial-gradient(700px 420px at 110% 0%, rgba(178, 107, 255, 0.12), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  letter-spacing: -0.01em;
+}
+
+h1, h2, .display { letter-spacing: -0.025em; }
+
+/* Cards and sections rise in one after another. */
+@keyframes rise { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+main > * , .stagger > * { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+main > *:nth-child(2), .stagger > *:nth-child(2) { animation-delay: 0.04s; }
+main > *:nth-child(3), .stagger > *:nth-child(3) { animation-delay: 0.08s; }
+main > *:nth-child(4), .stagger > *:nth-child(4) { animation-delay: 0.12s; }
+main > *:nth-child(5), .stagger > *:nth-child(5) { animation-delay: 0.16s; }
+main > *:nth-child(n+6), .stagger > *:nth-child(n+6) { animation-delay: 0.2s; }
+
+/* A soft light sweep across earned medals. */
+@keyframes shine { 0% { transform: translateX(-120%) rotate(25deg); } 60%, 100% { transform: translateX(220%) rotate(25deg); } }
+.shine { position: relative; overflow: hidden; }
+.shine::after {
+  content: ""; position: absolute; inset: -20% auto -20% 0; width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shine 3.2s ease-in-out infinite; pointer-events: none;
+}
+
+@keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+.pop { animation: pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 197, 66, 0); } 50% { box-shadow: 0 0 24px 2px rgba(245, 197, 66, 0.35); } }
+.glow { animation: glow 2.4s ease-in-out infinite; }
+
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: 0.9; } }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

@@ -119,7 +119,7 @@ export default function Diet() {
         </form>
 
         {found && (
-          <div className="mt-3 rounded-xl bg-zinc-800/60 p-3 text-sm">
+          <div className="mt-3 rounded-xl bg-white/[0.05] p-3 text-sm">
             <p className="font-semibold">{found.name} <span className="text-xs text-zinc-400">{found.source === "custom" ? "(your food)" : "(estimate)"}</span></p>
             <p className="text-zinc-400">Per 100 g: {found.kcal_100g} kcal · P {found.protein_100g} · C {found.carbs_100g} · F {found.fat_100g}</p>
             {grams > 0 && <p className="mt-1">For {grams} g: <b>{forGrams(found, grams).kcal} kcal</b></p>}
@@ -131,7 +131,7 @@ export default function Diet() {
         )}
 
         {custom && (
-          <div className="mt-3 space-y-2 rounded-xl bg-zinc-800/60 p-3 text-sm">
+          <div className="mt-3 space-y-2 rounded-xl bg-white/[0.05] p-3 text-sm">
             <p className="font-semibold">Save as your own food (per 100 g)</p>
             <Input value={custom.name} onChange={(e) => setCustom({ ...custom, name: e.target.value })} placeholder="Name" />
             <div className="grid grid-cols-4 gap-2">

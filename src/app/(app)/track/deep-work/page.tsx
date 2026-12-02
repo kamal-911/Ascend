@@ -85,7 +85,7 @@ export default function DeepWork() {
       <DayPicker today={today} value={day} onChange={setDay} />
       <Card>
         <div className="flex justify-between text-sm"><span>Total</span><span>{(total / 60).toFixed(1)}h / {target / 60}h</span></div>
-        <div className="mt-2 h-2 rounded-full bg-zinc-800">
+        <div className="mt-2 h-2 rounded-full bg-white/[0.07]">
           <div className="h-2 rounded-full bg-indigo-500" style={{ width: `${Math.min(100, (total / target) * 100)}%` }} />
         </div>
         <ul className="mt-3 divide-y divide-white/5 text-sm">
