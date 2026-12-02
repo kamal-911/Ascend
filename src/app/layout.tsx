@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#050507",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="dark">
-      <body className="min-h-dvh bg-black text-zinc-100 antialiased">
+      <body className="min-h-dvh text-zinc-100 antialiased">
         <RegisterSW />
         {children}
       </body>

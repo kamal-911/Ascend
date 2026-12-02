@@ -99,15 +99,20 @@ function MedalRow({ def, medal, value, onPin }: {
   const pct = next ? Math.min(1, Math.max(0, (v - prev) / (next - prev))) : 1;
   return (
     <Card className="flex items-center gap-4">
-      <MedalBadge def={def} tier={tier} />
+      <div className="relative">
+        <MedalBadge def={def} tier={tier} shine={!!medal} />
+        {medal && Date.now() - new Date(medal.upgraded_at).getTime() < 86400_000 && (
+          <span className="pop absolute -right-2 -top-1 rounded-full bg-gradient-to-r from-amber-300 to-yellow-400 px-1.5 text-[10px] font-bold text-black">NEW</span>
+        )}
+      </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <p className="font-semibold">{def.name}</p>
           {tier > 0 && <span className="text-xs text-zinc-400">{tierName(def, tier)}</span>}
         </div>
         <p className="text-xs text-zinc-400">{def.about}</p>
-        <div className="mt-2 h-1.5 rounded-full bg-zinc-800">
-          <div className="h-1.5 rounded-full bg-amber-400" style={{ width: `${Math.round(pct * 100)}%` }} />
+        <div className="mt-2 h-1.5 rounded-full bg-white/[0.07]">
+          <div className="h-1.5 rounded-full bg-gradient-to-r from-amber-300 to-yellow-500 transition-[width] duration-700" style={{ width: `${Math.round(pct * 100)}%` }} />
         </div>
         <p className="mt-1 text-[11px] text-zinc-500">
           {def.key === "season_podium" && tier === 2 ? "Win 3 seasons for Gold" : next ? `${v} / ${next} ${def.unit} for ${tierName(def, tier + 1)}` : `Maxed out · ${v} ${def.unit}`}

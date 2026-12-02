@@ -59,7 +59,7 @@ function LoginForm() {
         <div className="mb-3 flex gap-2 text-xs">
           {(["email", "phone"] as const).map((m) => (
             <button key={m} onClick={() => { setMethod(m); setId(""); }}
-              className={`rounded-full px-3 py-1 ${method === m ? "bg-indigo-500/30 text-indigo-200" : "bg-zinc-800 text-zinc-400"}`}>
+              className={`rounded-full px-3 py-1 ${method === m ? "bg-indigo-500/30 text-indigo-200" : "bg-white/[0.07] text-zinc-400"}`}>
               {m === "email" ? "Email" : "Phone number"}
             </button>
           ))}

@@ -65,7 +65,7 @@ export default function Prayers() {
             <div className={`grid gap-2 ${options.length === 5 ? "grid-cols-5" : "grid-cols-4"}`}>
               {options.map((s) => (
                 <button key={s.key} onClick={() => mark(p, s.key)}
-                  className={`rounded-lg px-1 py-2 text-xs ${logs[p] === s.key ? "bg-indigo-500 text-white" : "bg-zinc-800 text-zinc-300"}`}>
+                  className={`rounded-lg px-1 py-2 text-xs ${logs[p] === s.key ? "bg-gradient-to-b from-[#8b91ff] to-[#6a63f5] text-white shadow-[0_4px_14px_-4px_rgba(124,131,255,0.6)]" : "bg-white/[0.06] text-zinc-300"}`}>
                   {s.label}<br /><span className="opacity-60">{s.pts}</span>
                 </button>
               ))}

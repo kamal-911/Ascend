@@ -22,7 +22,7 @@ function Inbox() {
       <div className="mb-4 flex gap-2">
         {(["you", "team"] as const).map((t) => (
           <button key={t} onClick={() => setTab(t)}
-            className={`flex-1 rounded-xl py-2 text-sm ${tab === t ? "bg-indigo-500 text-white" : "bg-zinc-800 text-zinc-300"}`}>
+            className={`flex-1 rounded-xl py-2 text-sm ${tab === t ? "bg-gradient-to-b from-[#8b91ff] to-[#6a63f5] text-white shadow-[0_4px_14px_-4px_rgba(124,131,255,0.6)]" : "bg-white/[0.06] text-zinc-300"}`}>
             {t === "you" ? "For you" : "Team feed"}
           </button>
         ))}
@@ -103,7 +103,7 @@ function TeamFeed() {
               const on = a.mine.includes(e);
               return (
                 <button key={e} onClick={() => toggle(a, e)}
-                  className={`rounded-full px-2 py-0.5 text-sm ${on ? "bg-indigo-500/30 ring-1 ring-indigo-400" : "bg-zinc-800"}`}>
+                  className={`rounded-full px-2 py-0.5 text-sm ${on ? "bg-indigo-500/30 ring-1 ring-indigo-400" : "bg-white/[0.07]"}`}>
                   {e}{n > 0 && <span className="ml-1 text-xs text-zinc-300">{n}</span>}
                 </button>
               );

@@ -74,7 +74,7 @@ function Recap() {
       <div className="flex gap-2">
         {(["week", "month"] as const).map((p) => (
           <button key={p} onClick={() => go(p, p === "week" ? addDays(weekRange(today)[0], -7) : shift("month", monthRange(today)[0], -1))}
-            className={`flex-1 rounded-xl py-2 text-sm ${period === p ? "bg-indigo-500 text-white" : "bg-zinc-800 text-zinc-300"}`}>
+            className={`flex-1 rounded-xl py-2 text-sm ${period === p ? "bg-gradient-to-b from-[#8b91ff] to-[#6a63f5] text-white shadow-[0_4px_14px_-4px_rgba(124,131,255,0.6)]" : "bg-white/[0.06] text-zinc-300"}`}>
             {p === "week" ? "Weekly" : "Monthly"}
           </button>
         ))}
@@ -117,7 +117,7 @@ function Body({ data, days, target, tz, sleepBy }: { data: Data; days: string[];
   for (const d of data.deep) if (d.source === "manual" || d.ended_at) dwBy.set(d.day, (dwBy.get(d.day) ?? 0) + d.minutes);
   const dwTotal = [...dwBy.values()].reduce((a, b) => a + b, 0);
   const gymDays = data.scores.filter((s) => s.gym_pts > 0).length;
-  const dietDays = data.scores.filter((s) => s.diet_pts >= 25).length;
+  const dietDays = data.scores.filter((s) => s.diet_pts > 0).length;
 
   if (!data.scores.length && !data.prayers.length) return <Card className="text-sm text-zinc-400">Nothing logged in this period.</Card>;
 
@@ -135,7 +135,7 @@ function Body({ data, days, target, tz, sleepBy }: { data: Data; days: string[];
       <DeepHeatmap days={days} byDay={dwBy} target={target} />
       <SleepChart days={days} sleep={data.sleep} tz={tz} sleepBy={sleepBy} />
       <WeightChart weight={data.weight} />
-      <p className="text-center text-xs text-zinc-500"><Link href="/achievements" className="text-indigo-400">See your streaks and medals ›</Link></p>
+      <p className="text-center text-xs text-zinc-500"><Link href="/achievements" className="text-[#9aa0ff]">See your streaks and medals ›</Link></p>
     </>
   );
 }

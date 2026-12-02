@@ -53,7 +53,7 @@ export default function Compete() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Compete</h1>
+      <h1 className="text-[32px] font-bold leading-tight">Compete</h1>
       <ErrorText error={error} />
 
       <h2 className="font-semibold">Challenges</h2>
@@ -75,8 +75,8 @@ function fmt(v: number | null | undefined, metric: string) {
 
 function Bar({ pct }: { pct: number }) {
   return (
-    <div className="h-2 rounded-full bg-zinc-800">
-      <div className="h-2 rounded-full bg-indigo-500" style={{ width: `${Math.round(Math.min(1, Math.max(0, pct)) * 100)}%` }} />
+    <div className="h-2 rounded-full bg-white/[0.07]">
+      <div className="h-2 rounded-full bg-gradient-to-r from-[#7c83ff] to-[#c58bff] transition-[width] duration-700" style={{ width: `${Math.round(Math.min(1, Math.max(0, pct)) * 100)}%` }} />
     </div>
   );
 }
@@ -115,7 +115,7 @@ function ChallengeCard({ c, today }: { c: Challenge; today: string }) {
           </div>
           <div className="flex flex-wrap gap-2">
             {c.members?.map((m) => (
-              <span key={m.id} className={`rounded-full px-2 py-1 text-xs ${m.done ? "bg-emerald-500/15 text-emerald-300" : "bg-zinc-800 text-zinc-400"}`}>
+              <span key={m.id} className={`rounded-full px-2 py-1 text-xs ${m.done ? "bg-emerald-500/15 text-emerald-300" : "bg-white/[0.07] text-zinc-400"}`}>
                 {m.done ? "✓ " : ""}{whoName(m)}
               </span>
             ))}
@@ -130,7 +130,7 @@ function ChallengeCard({ c, today }: { c: Challenge; today: string }) {
       ) : (
         <div className="space-y-2">
           {c.pairs?.map((p) => (
-            <div key={p.pair_no} className={`flex items-center gap-3 rounded-xl px-3 py-2 ${p.mine ? "bg-indigo-500/15 ring-1 ring-indigo-500/40" : "bg-zinc-800/60"}`}>
+            <div key={p.pair_no} className={`flex items-center gap-3 rounded-xl px-3 py-2 ${p.mine ? "bg-indigo-500/15 ring-1 ring-indigo-500/40" : "bg-white/[0.05]"}`}>
               <span className="w-6 font-bold text-zinc-300">#{p.rank}</span>
               <span className="flex -space-x-2">
                 {p.members.map((m) => <FramedAvatar key={m.id} url={m.avatar_url} name={m.username} size={28} />)}
@@ -162,7 +162,7 @@ function RivalSection({ r, team, call }: { r: Rivals; team: Who[]; call: (fn: st
       <p className="text-xs text-zinc-500">One teammate, one week, most points wins +50. Both must agree.</p>
 
       {live.map((x) => (
-        <div key={x.id} className="rounded-xl bg-zinc-800/60 p-3 text-sm">
+        <div key={x.id} className="rounded-xl bg-white/[0.05] p-3 text-sm">
           <div className="flex items-center gap-3">
             <FramedAvatar url={x.them.avatar_url} name={x.them.username} size={32} accent={x.them.accent} frame={x.them.show_frame} />
             <div className="flex-1">
@@ -191,7 +191,7 @@ function RivalSection({ r, team, call }: { r: Rivals; team: Who[]; call: (fn: st
       ))}
 
       {locked ? (
-        <p className="rounded-xl bg-zinc-800/60 p-3 text-sm text-zinc-400">🔒 Sending a rival challenge unlocks at level 5. You can still accept one.</p>
+        <p className="rounded-xl bg-white/[0.05] p-3 text-sm text-zinc-400">🔒 Sending a rival challenge unlocks at level 5. You can still accept one.</p>
       ) : (
         <div className="space-y-2">
           <Select value={pick} onChange={(e) => setPick(e.target.value)}>
@@ -201,7 +201,7 @@ function RivalSection({ r, team, call }: { r: Rivals; team: Who[]; call: (fn: st
           <div className="flex gap-2">
             {[false, true].map((n) => (
               <button key={String(n)} type="button" onClick={() => setNext(n)}
-                className={`flex-1 rounded-xl py-2 text-sm ${next === n ? "bg-indigo-500 text-white" : "bg-zinc-800 text-zinc-300"}`}>
+                className={`flex-1 rounded-xl py-2 text-sm ${next === n ? "bg-gradient-to-b from-[#8b91ff] to-[#6a63f5] text-white shadow-[0_4px_14px_-4px_rgba(124,131,255,0.6)]" : "bg-white/[0.06] text-zinc-300"}`}>
                 {n ? "Next week" : "This week"}
               </button>
             ))}
