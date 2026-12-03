@@ -19,7 +19,7 @@ export function LeagueCard({ today, refreshKey }: { today: string; refreshKey?: 
   const style = LEAGUE_STYLE[st.league];
   const next = LEAGUES[LEAGUES.indexOf(st.league) + 1];
   const top = Math.max(st.up ?? 0, st.stay ?? 0, st.week_pts) * 1.15 || 100;
-  const pct = (v: number) => `${Math.min(100, (v / top) * 100)}%`;
+  const pct = (v: number) => `${Math.max(0, Math.min(100, (v / top) * 100))}%`;
   const daysLeft = (() => { const d = weekday(today); return d === 0 ? 1 : 8 - d; })();
 
   let status: { text: string; tone: string };

@@ -4,7 +4,8 @@ import { prefForKind, prefOn, type PushType } from "@/lib/push/prefs";
 import { addDays, dayKey, weekday, weekRange, zonedToDate } from "@/lib/day";
 import { prayerTimesForDay, type Method, type Prayer } from "@/lib/prayer";
 import { activityText, noteText, whoName, type Note, type Who } from "@/lib/social";
-import { STREAK_LABELS } from "@/lib/medals";
+import { LABEL, badCopy, riskFor, type AlertRow } from "@/lib/alerts";
+import type { Settings as FullSettings } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -14,7 +15,7 @@ export const maxDuration = 30;
 
 type Settings = {
   user_id: string; timezone: string; lat: number | null; lng: number | null; prayer_method: string; asr_school: string;
-  wind_down_at: string; gym_start: string; push_prefs: Record<string, boolean> | null;
+  wind_down_at: string; gym_start: string; gym_end: string; sleep_by: string; push_prefs: Record<string, boolean> | null;
 };
 
 const WINDOW_MS = 15 * 60_000; // a missed minute still goes out, but nothing older than 15 min
@@ -40,7 +41,7 @@ async function tick(req: Request) {
 
   const [{ data: subRows }, { data: setRows }, { data: profRows }] = await Promise.all([
     admin.from("push_subscriptions").select("*"),
-    admin.from("settings").select("user_id,timezone,lat,lng,prayer_method,asr_school,wind_down_at,gym_start,push_prefs"),
+    admin.from("settings").select("user_id,timezone,lat,lng,prayer_method,asr_school,wind_down_at,gym_start,gym_end,sleep_by,push_prefs"),
     admin.from("profiles").select("id,team_id,username,display_name,avatar_url,accent,show_frame,onboarded,disabled"),
   ]);
   const subsBy = new Map<string, Sub[]>();
@@ -83,18 +84,30 @@ async function tick(req: Request) {
     if (hasDevice && weekday(date) !== 0 && due(now, zonedToDate(date, s.gym_start.slice(0, 5), tz)) && prefOn(s.push_prefs, "gym") && await once(p.id, `gym:${date}`)) {
       await push(p.id, "gym", { title: "Gym time 💪", body: "Your gym window starts now. Check in when you arrive.", url: "/track/gym", tag: "gym" });
     }
-    if (hasDevice && due(now, zonedToDate(date, "20:00", tz)) && prefOn(s.push_prefs, "streak_risk") && await once(p.id, `risk:${day}`)) {
-      const [{ data: st }, { data: fl }] = await Promise.all([
-        admin.from("streak_state").select("category,current").eq("user_id", p.id).gte("current", 2),
-        admin.from("day_flags").select("*").eq("user_id", p.id).eq("day", day).maybeSingle(),
+    // Streak-at-risk countdowns (3 h, 1 h, 15 min before each deadline) and an evening bad-streak nudge.
+    if (hasDevice && (prefOn(s.push_prefs, "streak_risk") || prefOn(s.push_prefs, "bad_streak"))) {
+      const [{ data: al }, { data: pl }] = await Promise.all([
+        admin.rpc("streak_alerts_for", { p_uid: p.id }),
+        admin.from("prayer_logs").select("prayer").eq("user_id", p.id).eq("day", day),
       ]);
-      const risky = ((st ?? []) as { category: string; current: number }[])
-        .filter((r) => ["salah", "deep_work", "gym", "diet"].includes(r.category))
-        .filter((r) => !(r.category === "gym" && weekday(day) === 0))
-        .filter((r) => !["met", "pause", "rest"].includes(fl?.[r.category] ?? "miss"));
-      if (risky.length) {
-        const list = risky.map((r) => `${STREAK_LABELS[r.category]} (${r.current} days)`).join(", ");
-        await push(p.id, "streak_risk", { title: "🔥 Streak at risk", body: `Not done yet today: ${list}.`, url: "/", tag: "risk" });
+      const rows = (al ?? []) as AlertRow[];
+      const prayed = new Set(((pl ?? []) as { prayer: string }[]).map((r) => r.prayer));
+      for (const row of rows) {
+        const risk = riskFor(row, s as unknown as FullSettings, day, prayed, now);
+        if (!risk || risk.deadline <= now) continue;
+        const mins = (risk.deadline.getTime() - now.getTime()) / 60_000;
+        const step = [15, 60, 180].find((t) => mins <= t);
+        if (!step || !(await once(p.id, `cd:${day}:${row.category}:${step}`))) continue;
+        const name = `${row.current}-day ${LABEL[row.category]} streak`;
+        const body = step === 15 ? `Last chance: 15 min to save your ${name}. ${risk.action}`
+          : step === 60 ? `1 hour left to save your ${name}. ${risk.action}`
+          : `3 hours left to save your ${name}. ${risk.action}`;
+        await push(p.id, "streak_risk", { title: step === 15 ? "⏰ 15 minutes left" : "🔥 Streak at risk", body, url: risk.href, tag: `cd-${row.category}` });
+      }
+      const worst = rows.filter((r) => r.bad >= 2 && !r.today_met).sort((a, b) => b.bad - a.bad)[0];
+      if (worst && due(now, zonedToDate(date, "19:00", tz)) && await once(p.id, `bad:${day}`)) {
+        const c = badCopy(worst);
+        await push(p.id, "bad_streak", { title: `⚠ ${c.title}`, body: c.fix, url: c.href, tag: "bad" });
       }
     }
 

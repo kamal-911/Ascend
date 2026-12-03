@@ -41,7 +41,7 @@ export default function Today() {
         prayers: (pr.data ?? []).filter((p: { status: string }) => ["on_time", "jamaat", "excused"].includes(p.status)).length,
         deepMin: (dw.data ?? []).filter((d: { source: string; ended_at: string | null }) => d.source === "manual" || d.ended_at)
           .reduce((a: number, d: { minutes: number }) => a + d.minutes, 0),
-        sleepOnTime: sl.data ? (score?.sleep_pts ?? 0) >= 15 : null,
+        sleepOnTime: sl.data ? (score?.sleep_pts ?? 0) >= 10 : null,
         gym: !!gy.data,
         meals: new Set((ml.data ?? []).map((m: { meal: string }) => m.meal)).size,
         kcal: Math.round((ml.data ?? []).reduce((a: number, m: { kcal: number }) => a + Number(m.kcal), 0)),

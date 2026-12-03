@@ -3,7 +3,9 @@ export const PUSH_TYPES = [
   ["prayers", "Prayer times"],
   ["wind_down", "Wind-down reminder"],
   ["gym", "Gym time"],
-  ["streak_risk", "Streak at risk (8 PM)"],
+  ["streak_risk", "Streak at risk countdown"],
+  ["bad_streak", "Bad streak warnings"],
+  ["leagues", "League results"],
   ["challenges", "Challenges"],
   ["rivals", "Rivals"],
   ["reactions", "Reactions to your posts"],
@@ -21,5 +23,6 @@ export function prefForKind(kind: string): PushType {
   if (kind === "reaction") return "reactions";
   if (kind.startsWith("rival")) return "rivals";
   if (kind === "recap") return "recaps";
+  if (kind === "league") return "leagues";
   return "challenges";
 }

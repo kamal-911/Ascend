@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppProvider";
 import { Card, PageTitle, Segmented } from "@/components/ui";
 import { FramedAvatar, nameClass } from "@/components/Flair";
+import { LeagueBoard } from "@/components/LeagueBoard";
 import { medalTitle } from "@/lib/medals";
 import { supabase } from "@/lib/supabase/client";
 import { addDays, monthRange, prettyDay, weekRange } from "@/lib/day";
@@ -27,6 +28,10 @@ export default function Leaderboard() {
   const [period, setPeriod] = useState<(typeof PERIODS)[number]>("week");
   const [cat, setCat] = useState<(typeof CATS)[number][0]>("total");
   const [rows, setRows] = useState<Row[]>([]);
+  const [view, setView] = useState<"league" | "ranks">("league");
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("tab") === "ranks") setView("ranks");
+  }, []);
 
   const [from, to] = period === "week" ? weekRange(today) : period === "month" ? monthRange(today) : ["2000-01-01", "2999-12-31"];
 
@@ -42,6 +47,10 @@ export default function Leaderboard() {
   return (
     <div>
       <PageTitle title="Leaderboard" />
+      <div className="mb-3">
+        <Segmented value={view} onChange={setView} options={[["league", "My league"], ["ranks", "Rankings"]]} />
+      </div>
+      {view === "league" ? <LeagueBoard me={user.id} today={today} /> : <>
       <div className="mb-3">
         <Segmented value={period} onChange={setPeriod}
           options={PERIODS.map((p) => [p, p === "week" ? "This week" : p === "month" ? "Season" : "All time"] as [(typeof PERIODS)[number], string])} />
@@ -79,6 +88,7 @@ export default function Leaderboard() {
         })())}
         {!sorted.length && <p className="text-sm text-zinc-500">No one here yet.</p>}
       </div>
+      </>}
     </div>
   );
 }
