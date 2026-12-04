@@ -43,6 +43,7 @@ export function activityText(a: { kind: string; ref: string | null; tier: number
     case "season": return `finished ${ORD[a.tier ?? 0]} in the ${a.ref ? MONTH(a.ref) : ""} season`;
     case "challenge": return `completed the challenge “${a.ref}”`;
     case "rival": return `won a rival week against @${a.ref}`;
+    case "chest": return "opened a LEGENDARY chest 🌟";
     case "league": return `moved up to the ${LEAGUE_STYLE[a.ref as League]?.name ?? a.ref} League`;
     default: return "";
   }
