@@ -57,3 +57,14 @@ main > *:nth-child(n+6), .stagger > *:nth-child(n+6) { animation-delay: 0.2s; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Chest */
+@keyframes chest-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-2deg); } }
+.chest-bob { animation: chest-bob 1.6s ease-in-out infinite; }
+@keyframes chest-shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-9deg) scale(1.04); } 40% { transform: rotate(8deg) scale(1.08); } 60% { transform: rotate(-7deg) scale(1.1); } 80% { transform: rotate(6deg) scale(1.12); } }
+.chest-shake { animation: chest-shake 0.35s ease-in-out 4; }
+@keyframes burst-in { 0% { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+.burst-in { animation: burst-in 0.55s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes rays { to { transform: rotate(360deg); } }
+.rays { animation: rays 9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .chest-bob, .chest-shake, .rays { animation: none; } }
