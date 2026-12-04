@@ -56,3 +56,46 @@ export const ITEMS = [
   e("stars", "Starfall", "epic", "stars", ["#fde047", "#ffffff", "#93c5fd"]),
   e("fireworks", "Fireworks", "legendary", "fireworks", ["#f43f5e", "#fde047", "#22d3ee", "#a855f7"]),
 ].map((i) => ({ ...i, price: P[i.rarity] }));
+
+// Add-ons (2026-12-04): titles, flames, themes, limited winter items, set rewards.
+const t = (key, name, rarity, text, c, anim = "none") => ({ key: "title_" + key, category: "title", name, rarity, style: { text, c, anim } });
+const fl = (key, name, rarity, c, anim = "none") => ({ key: "flame_" + key, category: "flame", name, rarity, style: { c, anim } });
+const th = (key, name, rarity, c) => ({ key: "theme_" + key, category: "theme", name, rarity, style: { c } });
+export const MORE = [
+  t("disciplined", "The Disciplined", "common", "The Disciplined", ["#e4e4e7", "#a1a1aa"]),
+  t("early", "Early Riser", "common", "Early Riser", ["#fde68a", "#fb923c"]),
+  t("iron", "Iron Will", "uncommon", "Iron Will", ["#cbd5e1", "#64748b", "#e2e8f0"]),
+  t("deep", "Deep Diver", "uncommon", "Deep Diver", ["#67e8f9", "#3b82f6"]),
+  t("unbreakable", "The Unbreakable", "rare", "The Unbreakable", ["#fca5a5", "#ef4444", "#fca5a5"], "shimmer"),
+  t("monk", "Monk Mode", "rare", "Monk Mode", ["#d9f99d", "#22c55e", "#d9f99d"], "shimmer"),
+  t("unstoppable", "Unstoppable", "epic", "Unstoppable", ["#f0abfc", "#8b5cf6", "#22d3ee", "#f0abfc"], "shimmer"),
+  t("legend", "Legend", "legendary", "Legend", ["#fef3c7", "#f59e0b", "#fffbeb", "#d97706", "#fef3c7"], "shimmer"),
+  fl("blue", "Blue Fire", "uncommon", ["#1d4ed8", "#38bdf8", "#e0f2fe"]),
+  fl("green", "Jade Fire", "uncommon", ["#15803d", "#4ade80", "#ecfccb"]),
+  fl("purple", "Void Fire", "rare", ["#6b21a8", "#c084fc", "#f5d0fe"]),
+  fl("white", "White Heat", "epic", ["#94a3b8", "#e2e8f0", "#ffffff"], "pulse"),
+  fl("black", "Black Flame", "epic", ["#000000", "#3f3f46", "#a855f7"], "pulse"),
+  fl("rainbow", "Prism Fire", "legendary", ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7"], "pulse"),
+  th("emerald", "Emerald", "uncommon", ["#03140d", "#0b241a", "#34d399"]),
+  th("rose", "Rose Quartz", "uncommon", ["#1a0b12", "#26101b", "#fb7185"]),
+  th("ocean", "Deep Ocean", "rare", ["#020c1b", "#0a1f3a", "#38bdf8"]),
+  th("crimson", "Crimson", "epic", ["#160404", "#2a0909", "#ef4444"]),
+  th("gold", "Midnight Gold", "epic", ["#0c0a06", "#1a160c", "#f5c542"]),
+  th("aurora", "Aurora", "legendary", ["#04120f", "#140b2a", "#5eead4"]),
+  // Limited: Winter, leaves the shop Dec 31.
+  { ...f("snow", "Snowflake", "rare", ["#e0f2fe", "#93c5fd", "#ffffff"], "spin"), ends_at: "2026-12-31" },
+  { ...b("snowfall", "Snowfall", "rare", ["#0f172a", "#1e3a5f", "#64748b"], "stars"), ends_at: "2026-12-31" },
+  { ...g("snowman", "Snowman", "uncommon", "⛄"), ends_at: "2026-12-31" },
+  // Set rewards: free when you own the whole set. Never sold.
+  { ...g("camel", "Camel", "epic", "🐪"), buyable: false },
+  { ...g("whale", "Whale", "epic", "🐋"), buyable: false },
+  { ...g("planet", "Planet", "epic", "🪐"), buyable: false },
+  { ...t("royalty", "Royalty", "legendary", "Royalty", ["#fde68a", "#a855f7", "#fde68a"], "shimmer"), buyable: false },
+].map((i) => ({ ...i, price: P[i.rarity] }));
+
+export const SETS = [
+  { key: "desert", name: "Desert Storm", reward_key: "badge_camel", items: ["banner_desert", "frame_ember", "name_lava"] },
+  { key: "ocean", name: "Ocean", reward_key: "badge_whale", items: ["frame_ocean", "name_lagoon", "banner_waves", "theme_ocean"] },
+  { key: "cosmos", name: "Cosmos", reward_key: "badge_planet", items: ["frame_galaxy", "banner_nebula", "flame_purple"] },
+  { key: "royal", name: "Royal", reward_key: "title_royalty", items: ["frame_royal", "name_gold", "theme_gold"] },
+];
