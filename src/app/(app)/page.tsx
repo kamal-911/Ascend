@@ -11,6 +11,9 @@ import { useCountUp } from "@/lib/useCountUp";
 import { StreaksCard } from "@/components/StreaksCard";
 import { StreakAlerts } from "@/components/StreakAlerts";
 import { LeagueCard } from "@/components/LeagueCard";
+import { ChestCard } from "@/components/ChestCard";
+import { QuestsCard } from "@/components/QuestsCard";
+import { GemsPill } from "@/components/GemsPill";
 import { QuoteCard } from "@/components/QuoteCard";
 import { InboxBell } from "@/components/InboxBell";
 import { PushPrompt } from "@/components/PushPrompt";
@@ -82,6 +85,7 @@ export default function Today() {
           <p className="text-[13px] font-medium uppercase tracking-wide text-zinc-500">{prettyDay(today)}</p>
           <h1 className="text-[26px] font-bold leading-tight">Hi, {(profile.display_name ?? profile.username ?? "").split(" ")[0]}</h1>
         </div>
+        <GemsPill refreshKey={score?.total} />
         <InboxBell />
         <Link href="/settings" aria-label="Settings" className="ml-2 rounded-full bg-white/[0.07] p-2 text-zinc-300 ring-1 ring-white/10 active:scale-95">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
@@ -125,6 +129,10 @@ export default function Today() {
           {lp.level < 50 && <p className="mt-1 text-right text-[11px] text-zinc-500">{(lp.to - xp).toLocaleString()} XP to level {lp.level + 1}</p>}
         </div>
       </Card>
+
+      <ChestCard refreshKey={score?.total} />
+
+      <QuestsCard refreshKey={score?.total} />
 
       <LeagueCard today={today} refreshKey={score?.total} />
 
