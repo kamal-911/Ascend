@@ -9,6 +9,8 @@ import { Rings } from "@/components/Rings";
 import { Confetti } from "@/components/Confetti";
 import { useCountUp } from "@/lib/useCountUp";
 import { StreaksCard } from "@/components/StreaksCard";
+import { StreakAlerts } from "@/components/StreakAlerts";
+import { LeagueCard } from "@/components/LeagueCard";
 import { QuoteCard } from "@/components/QuoteCard";
 import { InboxBell } from "@/components/InboxBell";
 import { PushPrompt } from "@/components/PushPrompt";
@@ -39,7 +41,7 @@ export default function Today() {
         prayers: (pr.data ?? []).filter((p: { status: string }) => ["on_time", "jamaat", "excused"].includes(p.status)).length,
         deepMin: (dw.data ?? []).filter((d: { source: string; ended_at: string | null }) => d.source === "manual" || d.ended_at)
           .reduce((a: number, d: { minutes: number }) => a + d.minutes, 0),
-        sleepOnTime: sl.data ? (score?.sleep_pts ?? 0) >= 15 : null,
+        sleepOnTime: sl.data ? (score?.sleep_pts ?? 0) >= 10 : null,
         gym: !!gy.data,
         meals: new Set((ml.data ?? []).map((m: { meal: string }) => m.meal)).size,
         kcal: Math.round((ml.data ?? []).reduce((a: number, m: { kcal: number }) => a + Number(m.kcal), 0)),
@@ -88,6 +90,8 @@ export default function Today() {
 
       <PushPrompt />
 
+      <StreakAlerts refreshKey={score?.total} />
+
       <QuoteCard />
 
       <Card className="overflow-hidden p-5">
@@ -107,7 +111,7 @@ export default function Today() {
           </div>
         </div>
         <div className={`mt-4 rounded-2xl px-3 py-2 text-center text-sm font-semibold ${score?.perfect ? "glow bg-gradient-to-r from-amber-300/25 via-yellow-300/25 to-amber-300/25 text-amber-200" : "bg-white/[0.05] text-zinc-400"}`}>
-          {score?.perfect ? "★ Perfect Day · points doubled" : "Close all four rings for a Perfect Day (×2 points)"}
+          {score?.perfect ? "★ Perfect Day · points ×1.5" : "Close all four rings for a Perfect Day (×1.5 points)"}
         </div>
         <div className="mt-4">
           <div className="flex items-baseline justify-between text-xs">
@@ -121,6 +125,8 @@ export default function Today() {
           {lp.level < 50 && <p className="mt-1 text-right text-[11px] text-zinc-500">{(lp.to - xp).toLocaleString()} XP to level {lp.level + 1}</p>}
         </div>
       </Card>
+
+      <LeagueCard today={today} refreshKey={score?.total} />
 
       <StreaksCard refreshKey={score?.total} />
 

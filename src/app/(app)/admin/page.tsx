@@ -6,6 +6,7 @@ import { Avatar, Button, Card, ErrorText, PageTitle } from "@/components/ui";
 import { supabase } from "@/lib/supabase/client";
 import { AdminChallenges } from "@/components/AdminChallenges";
 import { AdminQuotes } from "@/components/AdminQuotes";
+import { AdminLeagues } from "@/components/AdminLeagues";
 import type { Gym, Profile } from "@/lib/types";
 
 export default function Admin() {
@@ -97,6 +98,7 @@ export default function Admin() {
         </ul>
         <p className="mt-2 text-xs text-zinc-500">You can see accounts and points only, never anyone&apos;s personal logs.</p>
       </Card>
+      <AdminLeagues teamId={profile.team_id!} />
       <AdminQuotes teamId={profile.team_id!} />
       <ErrorText error={error} />
     </div>

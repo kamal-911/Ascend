@@ -42,3 +42,16 @@ export function prayerTimesForDay(dayKey: string, lat: number, lng: number, meth
     fajr: tomorrow.fajr,
   } as Record<Prayer, Date>;
 }
+
+/** When each prayer's window closes for an app day (the next prayer starts; Fajr closes at sunrise). */
+export function prayerEndsForDay(dayKey: string, lat: number, lng: number, method: Method, asr: string) {
+  const today = times(dayKey, lat, lng, method, asr);
+  const tomorrow = times(addDays(dayKey, 1), lat, lng, method, asr);
+  return {
+    dhuhr: today.asr,
+    asr: today.maghrib,
+    maghrib: today.isha,
+    isha: tomorrow.fajr,
+    fajr: tomorrow.sunrise,
+  } as Record<Prayer, Date>;
+}

@@ -1,3 +1,4 @@
+import { LEAGUE_STYLE, type League } from "./leagues";
 import { MEDAL_BY_KEY, tierName } from "./medals";
 import { prettyDay } from "./day";
 
@@ -42,6 +43,7 @@ export function activityText(a: { kind: string; ref: string | null; tier: number
     case "season": return `finished ${ORD[a.tier ?? 0]} in the ${a.ref ? MONTH(a.ref) : ""} season`;
     case "challenge": return `completed the challenge “${a.ref}”`;
     case "rival": return `won a rival week against @${a.ref}`;
+    case "league": return `moved up to the ${LEAGUE_STYLE[a.ref as League]?.name ?? a.ref} League`;
     default: return "";
   }
 }
@@ -75,6 +77,13 @@ export function noteText(n: Note): { text: string; href: string } {
       };
     case "season":
       return { text: `You finished ${ORD[d.rank]} in the ${MONTH(String(d.month).slice(0, 7))} season`, href: "/achievements" };
+    case "league": {
+      const to = LEAGUE_STYLE[d.to as League]?.name ?? d.to;
+      return {
+        text: d.result === "promoted" ? `You moved up to the ${to} League with ${d.pts} points 🎉` : `You dropped to the ${to} League (${d.pts} points). Win it back this week.`,
+        href: "/leaderboard?tab=league",
+      };
+    }
     case "recap":
       return {
         text: d.period === "month" ? `Your ${MONTH(String(d.start).slice(0, 7))} recap is ready` : `Your recap for the week of ${prettyDay(d.start)} is ready`,
