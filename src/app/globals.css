@@ -68,3 +68,12 @@ main > *:nth-child(n+6), .stagger > *:nth-child(n+6) { animation-delay: 0.2s; }
 @keyframes rays { to { transform: rotate(360deg); } }
 .rays { animation: rays 9s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .chest-bob, .chest-shake, .rays { animation: none; } }
+
+/* Shop items */
+@keyframes frame-spin { to { transform: rotate(360deg); } }
+.frame-spin { animation: frame-spin 4s linear infinite; }
+@keyframes frame-pulse { 0%, 100% { filter: brightness(1); transform: scale(1); } 50% { filter: brightness(1.35); transform: scale(1.04); } }
+.frame-pulse { animation: frame-pulse 2.2s ease-in-out infinite; }
+@keyframes name-shimmer { to { background-position: -200% 0; } }
+.name-shimmer { animation: name-shimmer 3s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .frame-spin, .frame-pulse, .name-shimmer { animation: none; } }
