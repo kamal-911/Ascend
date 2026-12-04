@@ -77,3 +77,8 @@ main > *:nth-child(n+6), .stagger > *:nth-child(n+6) { animation-delay: 0.2s; }
 @keyframes name-shimmer { to { background-position: -200% 0; } }
 .name-shimmer { animation: name-shimmer 3s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .frame-spin, .frame-pulse, .name-shimmer { animation: none; } }
+@keyframes border-spin { to { --a: 360deg; } }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.legend-border { background: conic-gradient(from var(--a), #fbbf24, #f97316, #fde68a, #a855f7, #fbbf24); animation: border-spin 3s linear infinite; }
+@keyframes floaty { 0%, 100% { transform: translateY(0); opacity: .9; } 50% { transform: translateY(-6px); opacity: .5; } }
+.floaty { animation: floaty 3.4s ease-in-out infinite; }
